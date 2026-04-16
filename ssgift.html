@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        overflow-x: hidden;
+        text-align: center;
+        color: #fff;
+    }
+
+    h1 {
+        font-size: 50px;
+        margin-top: 30px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+        font-size: 20px;
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    .gallery {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .gallery img {
+        width: 250px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin: 15px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        transition: transform 0.4s;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.1);
+    }
+
+    .btn {
+        margin-top: 30px;
+        padding: 15px 30px;
+        border: none;
+        background: #ff69b4;
+        color: white;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #ff1493;
+        transform: scale(1.1);
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 20px;
+        font-size: 22px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts animation */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+</style>
+
+</head>
+<body>
+<audio id="bg-music" autoplay loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+<h1>🎉 Happy Birthday Beautiful 🎂</h1>
+<p>Wishing you a day filled with love, happiness & lots of smiles 💖</p>
+
+<div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+</div>
+
+<button class="btn" onclick="showMessage()">Click for Surprise 💝</button>
+
+<div class="hidden-message" id="message">
+    ✨ You are amazing, special, and truly one of a kind ✨<br>
+    May all your dreams come true 💕
+</div>
+
+<script>
+const messages = [
+    "💖 You make the world brighter just by being in it!",
+    "🎂 Today is all about YOU—enjoy every moment!",
+    "✨ You are beautiful inside and out!",
+    "💕 Keep smiling, it suits you so well!",
+    "🌸 You deserve all the happiness in the world!",
+    "🎉 May your day be filled with love & laughter!",
+    "💫 Stay amazing, always!"
+];
+
+function showMessage() {
+    const msgBox = document.getElementById("message");
+    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+    
+    msgBox.innerHTML = randomMsg;
+    msgBox.style.display = "block";
+}
+const music = document.getElementById("bg-music");
+
+document.addEventListener("click", () => {
+    music.play();
+}, { once: true });
+</script>
+
+</body>
+</html>
